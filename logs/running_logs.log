@@ -1,0 +1,208 @@
+[2026-03-10 16:59:57,316: INFO: utils: NumExpr defaulting to 16 threads.]
+[2026-03-10 17:00:08,858: INFO: main: >>>>>> stage Data Ingestion stage started <<<<<<]
+[2026-03-10 17:00:08,864: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-10 17:00:08,867: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-10 17:00:08,868: INFO: common: created directory at: artifacts]
+[2026-03-10 17:00:08,869: INFO: common: created directory at: artifacts/data_ingestion]
+[2026-03-10 17:00:11,869: INFO: data_ingestion: artifacts/data_ingestion/data.zip download! with following info: 
+Connection: close
+Content-Length: 7903594
+Cache-Control: max-age=300
+Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
+Content-Type: application/zip
+ETag: "dbc016a060da18070593b83afff580c9b300f0b6ea4147a7988433e04df246ca"
+Strict-Transport-Security: max-age=31536000
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-XSS-Protection: 1; mode=block
+X-GitHub-Request-Id: 5974:19B3B:9E92:1A082:69AFEBA5
+Accept-Ranges: bytes
+Date: Tue, 10 Mar 2026 10:00:10 GMT
+Via: 1.1 varnish
+X-Served-By: cache-sin-wsss1830081-SIN
+X-Cache: MISS
+X-Cache-Hits: 0
+X-Timer: S1773136810.280211,VS0,VE624
+Vary: Authorization,Accept-Encoding
+Access-Control-Allow-Origin: *
+Cross-Origin-Resource-Policy: cross-origin
+X-Fastly-Request-ID: cea1432227306bbfdd7d1bca6cfb281837b884ad
+Expires: Tue, 10 Mar 2026 10:05:10 GMT
+Source-Age: 0
+
+]
+[2026-03-10 17:00:12,105: INFO: main: >>>>>> stage Data Ingestion stage completed <<<<<<
+
+x==========x]
+[2026-03-10 17:00:12,105: INFO: main: >>>>>> stage Data Validation stage started <<<<<<]
+[2026-03-10 17:00:12,109: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-10 17:00:12,111: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-10 17:00:12,112: INFO: common: created directory at: artifacts]
+[2026-03-10 17:00:12,113: INFO: common: created directory at: artifacts/data_validation]
+[2026-03-10 17:00:12,116: INFO: main: >>>>>> stage Data Validation stage completed <<<<<<
+
+x==========x]
+[2026-03-10 17:00:12,116: INFO: main: >>>>>> stage Data Transformation stage started <<<<<<]
+[2026-03-10 17:00:12,122: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-10 17:00:12,124: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-10 17:00:12,125: INFO: common: created directory at: artifacts]
+[2026-03-10 17:00:12,127: INFO: common: created directory at: artifacts/data_transformation]
+[2026-03-10 17:00:23,294: INFO: main: >>>>>> stage Data Transformation stage completed <<<<<<
+
+x==========x]
+[2026-03-10 17:00:23,294: INFO: main: *******************]
+[2026-03-10 17:00:23,294: INFO: main: >>>>>> stage Model Trainer stage started <<<<<<]
+[2026-03-10 17:00:23,297: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-10 17:00:23,300: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-10 17:00:23,301: INFO: common: created directory at: artifacts]
+[2026-03-10 17:00:23,301: INFO: common: created directory at: artifacts/model_trainer]
+[2026-03-10 17:00:26,677: WARNING: file_download: Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`]
+[2026-03-10 17:04:26,700: ERROR: main: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434]
+Traceback (most recent call last):
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\main.py", line 51, in <module>
+    model_trainer.main()
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\src\textSummarizer\pipeline\stage_04_model_trainer.py", line 14, in main
+    model_trainer_config.train()
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\src\textSummarizer\conponents\model_trainer.py", line 19, in train
+    model_pegasus = AutoModelForSeq2SeqLM.from_pretrained(self.config.model_ckpt).to(device)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ntnna\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\models\auto\auto_factory.py", line 604, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ntnna\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 277, in _wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ntnna\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 5048, in from_pretrained
+    ) = cls._load_pretrained_model(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ntnna\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 5316, in _load_pretrained_model
+    load_state_dict(checkpoint_files[0], map_location="meta", weights_only=weights_only).keys()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ntnna\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\modeling_utils.py", line 508, in load_state_dict
+    check_torch_load_is_safe()
+  File "C:\Users\ntnna\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\utils\import_utils.py", line 1647, in check_torch_load_is_safe
+    raise ValueError(
+ValueError: Due to a serious vulnerability issue in `torch.load`, even with `weights_only=True`, we now require users to upgrade torch to at least v2.6 in order to use the function. This version restriction does not apply when loading files with safetensors.
+See the vulnerability report here https://nvd.nist.gov/vuln/detail/CVE-2025-32434
+[2026-03-10 17:04:29,235: WARNING: file_download: Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`]
+[2026-03-11 15:29:06,913: INFO: utils: NumExpr defaulting to 16 threads.]
+[2026-03-11 15:29:14,280: INFO: main: >>>>>> stage Data Ingestion stage started <<<<<<]
+[2026-03-11 15:29:14,309: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:29:14,326: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:29:14,326: INFO: common: created directory at: artifacts]
+[2026-03-11 15:29:14,328: INFO: common: created directory at: artifacts/data_ingestion]
+[2026-03-11 15:29:14,328: INFO: data_ingestion: File already exists of size: ~ 7718 KB]
+[2026-03-11 15:29:14,524: INFO: main: >>>>>> stage Data Ingestion stage completed <<<<<<
+
+x==========x]
+[2026-03-11 15:29:14,524: INFO: main: >>>>>> stage Data Validation stage started <<<<<<]
+[2026-03-11 15:29:14,527: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:29:14,529: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:29:14,529: INFO: common: created directory at: artifacts]
+[2026-03-11 15:29:14,529: INFO: common: created directory at: artifacts/data_validation]
+[2026-03-11 15:29:14,532: INFO: main: >>>>>> stage Data Validation stage completed <<<<<<
+
+x==========x]
+[2026-03-11 15:29:14,532: INFO: main: >>>>>> stage Data Transformation stage started <<<<<<]
+[2026-03-11 15:29:14,536: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:29:14,536: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:29:14,536: INFO: common: created directory at: artifacts]
+[2026-03-11 15:29:14,541: INFO: common: created directory at: artifacts/data_transformation]
+[2026-03-11 15:29:18,272: INFO: main: >>>>>> stage Data Transformation stage completed <<<<<<
+
+x==========x]
+[2026-03-11 15:29:18,273: INFO: main: *******************]
+[2026-03-11 15:29:18,274: INFO: main: >>>>>> stage Model Trainer stage started <<<<<<]
+[2026-03-11 15:29:18,277: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:29:18,279: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:29:18,280: INFO: common: created directory at: artifacts]
+[2026-03-11 15:29:18,282: INFO: common: created directory at: artifacts/model_trainer]
+[2026-03-11 15:29:33,493: ERROR: main: TrainingArguments.__init__() got an unexpected keyword argument 'evaluation_strategy']
+Traceback (most recent call last):
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\main.py", line 51, in <module>
+    model_trainer.main()
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\src\textSummarizer\pipeline\stage_04_model_trainer.py", line 14, in main
+    model_trainer_config.train()
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\src\textSummarizer\conponents\model_trainer.py", line 25, in train
+    trainer_args = TrainingArguments(
+                   ^^^^^^^^^^^^^^^^^^
+TypeError: TrainingArguments.__init__() got an unexpected keyword argument 'evaluation_strategy'
+[2026-03-11 15:58:35,103: INFO: utils: NumExpr defaulting to 16 threads.]
+[2026-03-11 15:58:39,356: INFO: main: >>>>>> stage Data Ingestion stage started <<<<<<]
+[2026-03-11 15:58:39,360: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:58:39,377: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:58:39,378: INFO: common: created directory at: artifacts]
+[2026-03-11 15:58:39,378: INFO: common: created directory at: artifacts/data_ingestion]
+[2026-03-11 15:58:39,378: INFO: data_ingestion: File already exists of size: ~ 7718 KB]
+[2026-03-11 15:58:39,542: INFO: main: >>>>>> stage Data Ingestion stage completed <<<<<<
+
+x==========x]
+[2026-03-11 15:58:39,542: INFO: main: >>>>>> stage Data Validation stage started <<<<<<]
+[2026-03-11 15:58:39,544: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:58:39,544: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:58:39,544: INFO: common: created directory at: artifacts]
+[2026-03-11 15:58:39,544: INFO: common: created directory at: artifacts/data_validation]
+[2026-03-11 15:58:39,550: INFO: main: >>>>>> stage Data Validation stage completed <<<<<<
+
+x==========x]
+[2026-03-11 15:58:39,550: INFO: main: >>>>>> stage Data Transformation stage started <<<<<<]
+[2026-03-11 15:58:39,550: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:58:39,556: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:58:39,557: INFO: common: created directory at: artifacts]
+[2026-03-11 15:58:39,558: INFO: common: created directory at: artifacts/data_transformation]
+[2026-03-11 15:58:43,001: INFO: main: >>>>>> stage Data Transformation stage completed <<<<<<
+
+x==========x]
+[2026-03-11 15:58:43,002: INFO: main: *******************]
+[2026-03-11 15:58:43,002: INFO: main: >>>>>> stage Model Trainer stage started <<<<<<]
+[2026-03-11 15:58:43,006: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 15:58:43,008: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 15:58:43,009: INFO: common: created directory at: artifacts]
+[2026-03-11 15:58:43,010: INFO: common: created directory at: artifacts/model_trainer]
+[2026-03-11 15:58:55,463: ERROR: main: '>' not supported between instances of 'str' and 'int']
+Traceback (most recent call last):
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\main.py", line 51, in <module>
+    model_trainer.main()
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\src\textSummarizer\pipeline\stage_04_model_trainer.py", line 14, in main
+    model_trainer_config.train()
+  File "C:\Users\ntnna\Downloads\NLP-EndToEnd-master\NLP-EndToEnd-master\src\textSummarizer\conponents\model_trainer.py", line 25, in train
+    trainer_args = TrainingArguments(
+                   ^^^^^^^^^^^^^^^^^^
+  File "<string>", line 135, in __init__
+  File "C:\Users\ntnna\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\training_args.py", line 1681, in __post_init__
+    if self.save_strategy == SaveStrategy.STEPS and self.save_steps > 1:
+                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'str' and 'int'
+[2026-03-11 16:01:38,631: INFO: utils: NumExpr defaulting to 16 threads.]
+[2026-03-11 16:01:42,978: INFO: main: >>>>>> stage Data Ingestion stage started <<<<<<]
+[2026-03-11 16:01:42,982: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 16:01:42,999: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 16:01:43,000: INFO: common: created directory at: artifacts]
+[2026-03-11 16:01:43,001: INFO: common: created directory at: artifacts/data_ingestion]
+[2026-03-11 16:01:43,002: INFO: data_ingestion: File already exists of size: ~ 7718 KB]
+[2026-03-11 16:01:43,167: INFO: main: >>>>>> stage Data Ingestion stage completed <<<<<<
+
+x==========x]
+[2026-03-11 16:01:43,167: INFO: main: >>>>>> stage Data Validation stage started <<<<<<]
+[2026-03-11 16:01:43,171: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 16:01:43,173: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 16:01:43,173: INFO: common: created directory at: artifacts]
+[2026-03-11 16:01:43,175: INFO: common: created directory at: artifacts/data_validation]
+[2026-03-11 16:01:43,176: INFO: main: >>>>>> stage Data Validation stage completed <<<<<<
+
+x==========x]
+[2026-03-11 16:01:43,176: INFO: main: >>>>>> stage Data Transformation stage started <<<<<<]
+[2026-03-11 16:01:43,180: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 16:01:43,182: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 16:01:43,183: INFO: common: created directory at: artifacts]
+[2026-03-11 16:01:43,184: INFO: common: created directory at: artifacts/data_transformation]
+[2026-03-11 16:01:46,525: INFO: main: >>>>>> stage Data Transformation stage completed <<<<<<
+
+x==========x]
+[2026-03-11 16:01:46,525: INFO: main: *******************]
+[2026-03-11 16:01:46,525: INFO: main: >>>>>> stage Model Trainer stage started <<<<<<]
+[2026-03-11 16:01:46,531: INFO: common: yaml file: config\config.yaml loaded successfully]
+[2026-03-11 16:01:46,533: INFO: common: yaml file: params.yaml loaded successfully]
+[2026-03-11 16:01:46,535: INFO: common: created directory at: artifacts]
+[2026-03-11 16:01:46,535: INFO: common: created directory at: artifacts/model_trainer]
